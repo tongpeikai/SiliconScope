@@ -1,0 +1,5 @@
+#include "siliconscope.hpp"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+int main(){std::filesystem::create_directories("reports/generated");auto t=ss::discover_topology();std::cout<<t.to_json()<<"\n";auto p=ss::profile_self(.25);std::cout<<"pmu supported="<<p.supported<<" ipc="<<p.ipc()<<" miss_rate="<<p.miss_rate()<<" branch_miss_rate="<<(p.branches?double(p.branch_misses)/p.branches:0)<<" error="<<p.error<<"\n";auto bs=ss::run_benchmarks();std::ofstream csv("reports/generated/benchmarks.csv");csv<<"mode,bytes,threads,seconds,gbps,latency_ns\n";for(auto&b:bs){std::cout<<"benchmark "<<b.mode<<" bytes="<<b.bytes<<" GB/s="<<b.bandwidth_gbps<<" latency_ns="<<b.latency_ns<<"\n";csv<<b.mode<<","<<b.bytes<<","<<b.threads<<","<<b.seconds<<","<<b.bandwidth_gbps<<","<<b.latency_ns<<"\n";}for(auto&s:ss::read_thermal())std::cout<<"thermal "<<s.source<<" temp_c="<<s.temp_c<<"\n";auto q=ss::read_scheduler();std::cout<<"scheduler available="<<q.available<<" voluntary="<<q.voluntary<<" involuntary="<<q.involuntary<<"\n";}
