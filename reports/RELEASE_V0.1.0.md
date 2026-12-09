@@ -7,6 +7,16 @@
 - Annotated tag: `v0.1.0`.
 - GitHub remote: not configured; no push performed.
 
+## GitHub publication update
+
+- Repository: https://github.com/tongpeikai/SiliconScope
+- Remote `origin` configured and `main` pushed successfully.
+- Remote `main` resolves to `5314bbc557fd97c06288fa5a6f66814961fb127a`.
+- Remote tag `v0.1.0` resolves to the annotated tag object for commit `5314bbc557fd97c06288fa5a6f66814961fb127a`.
+- GitHub repository is Public and contains the expected source, tests, reports, scripts, examples, license, and CI workflow.
+- GitHub Release: https://github.com/tongpeikai/SiliconScope/releases/tag/v0.1.0
+- `gh` CLI is not installed locally; the release page is present online, so no CLI retry was needed.
+
 ## Implemented functionality
 
 - CPU topology and cache discovery through Linux sysfs, including CPU/package/core/NUMA/online fields and JSON output.
